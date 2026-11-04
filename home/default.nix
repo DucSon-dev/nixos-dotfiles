@@ -91,7 +91,15 @@
     "icons/hicolor/symbolic/apps/io.bassi.Amberol-symbolic.svg".source =
       "${pkgs.amberol}/share/icons/hicolor/symbolic/apps/io.bassi.Amberol-symbolic.svg";
   };
-
+  
+   # Automatic External Drive Mounter with Desktop Notifications
+  services.udiskie = {
+    enable = true;
+    automount = true;
+    notify = true;
+    tray = "never"; # Keep minimalist bar clean, rely on OSD notifications & Nautilus
+  };
+  
   imports = [
     ./core/packages.nix
     ./core/fonts.nix

@@ -210,6 +210,7 @@ QtObject {
             }
         }
 
+        var formerPlaybackStatus = playbackStatus;
         activePlayer = session.playerName;
         title = session.title;
         artist = session.artist;
@@ -226,6 +227,9 @@ QtObject {
         if (stateMachine) {
             stateMachine.hasMedia = root.hasMedia;
             stateMachine.isPlaying = root.isPlaying;
+            if (session.playbackStatus === "Playing" && (isTrackTransition || formerPlaybackStatus !== "Playing")) {
+                stateMachine.autoPop();
+            }
         }
     }
 
