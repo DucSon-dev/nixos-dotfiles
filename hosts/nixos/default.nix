@@ -7,6 +7,7 @@
     ./services.nix
     ./i18n.nix
     ./printing.nix
+    ./lab.nix
   ];
 
   # Primary User Configuration dynamically resolved from flake arguments

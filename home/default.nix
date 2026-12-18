@@ -112,6 +112,7 @@
     ./programs/zsh.nix
     ./programs/starship.nix
     ./programs/neovim.nix
+    ./programs/lab.nix
     inputs.fluent-flyout.homeManagerModules.default
   ];
 
