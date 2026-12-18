@@ -80,15 +80,14 @@
           "id": "Launcher",
           "icon": "rocket",
           "enableColorization": false
-        }
-      ],
-      "center": [
+        },
         {
           "id": "Workspace",
           "hideUnoccupied": false,
           "showBadge": true
         }
       ],
+      "center": [],
       "right": [
         {
           "id": "CustomButton",

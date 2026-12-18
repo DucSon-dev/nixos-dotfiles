@@ -1,15 +1,22 @@
 {
   description = "Modular NixOS + Niri + Noctalia Flake Configuration";
 
-  inputs = {
+inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     niri.url = "github:YaLTeR/niri";
+    antigravity-nix = {
+      url = "github:jacopone/antigravity-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    fluent-flyout = {
+      url = "path:/home/ducson/Workspaces/projects/fluent-flyout-nixos";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
-
   outputs = { self, nixpkgs, home-manager, niri, ... }@inputs:
     let
       # Define system identity variables in a centralized place

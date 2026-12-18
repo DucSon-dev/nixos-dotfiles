@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 
 {
   home.packages = with pkgs; [
@@ -23,8 +23,7 @@
     nautilus
     
     # AI & Agentic Development
-    antigravity-fhs
-   
+    inputs.antigravity-nix.packages.${pkgs.system}.google-antigravity   
     # Media & Audio
     amberol
     playerctl

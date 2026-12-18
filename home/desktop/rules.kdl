@@ -62,13 +62,13 @@ window-rule {
     open-floating true
 }
 
-// Antigravity IDE Window Rule
 window-rule {
-    match app-id="^antigravity(-ide)?$"
+    match app-id="^antigravity(-2)?$"
     default-column-width { proportion 0.85; }
     geometry-corner-radius 16
     clip-to-geometry true
 }
+
 
 // FluentFlyout Manager Standalone Window Rule
 window-rule {
