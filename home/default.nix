@@ -1,4 +1,4 @@
-{ pkgs, username, ... }:
+{ pkgs, inputs, username, ... }:
 
 {
   home.username = username;
@@ -59,7 +59,6 @@
       [Icon Theme]
       Name=Hicolor
       Comment=Root Fallback Icon Theme
-      Inherits=Adwaita,Papirus-Dark,Papirus
       Directories=scalable/apps,symbolic/apps
 
       [scalable/apps]
@@ -91,7 +90,15 @@
     "icons/hicolor/symbolic/apps/io.bassi.Amberol-symbolic.svg".source =
       "${pkgs.amberol}/share/icons/hicolor/symbolic/apps/io.bassi.Amberol-symbolic.svg";
   };
-
+  
+   # Automatic External Drive Mounter with Desktop Notifications
+  services.udiskie = {
+    enable = true;
+    automount = true;
+    notify = true;
+    tray = "never"; # Keep minimalist bar clean, rely on OSD notifications & Nautilus
+  };
+  
   imports = [
     ./core/packages.nix
     ./core/fonts.nix
@@ -104,7 +111,8 @@
     ./programs/zsh.nix
     ./programs/starship.nix
     ./programs/neovim.nix
-    ./programs/flyout
+    ./programs/lab.nix
+    inputs.fluent-flyout.homeManagerModules.default
   ];
 
   programs.home-manager.enable = true;

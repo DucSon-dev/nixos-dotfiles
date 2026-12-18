@@ -29,6 +29,11 @@
     force = true;
   };
 
+  xdg.configFile."noctalia/scripts/printer-manager.sh" = {
+    source = ./scripts/printer-manager.sh;
+    executable = true;
+    force = true;
+  };
   home.activation.cleanNoctaliaCache = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     rm -f $HOME/.config/noctalia/colors.json
   '';

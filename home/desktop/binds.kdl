@@ -14,8 +14,8 @@ binds {
     Mod+P { spawn "keepassxc"; }                                                       // Password Manager (KeePassXC)
     Mod+M { spawn "amberol"; }                                                         // Music Player (Amberol)
     Mod+Shift+M { spawn "bash" "/home/ducson/.config/noctalia/scripts/music-fetch.sh"; } // Fetch/Download Song to ~/Music   
-    Mod+Shift+A { spawn "antigravity-ide" "--enable-features=UseOzonePlatform" "--ozone-platform=wayland"; } // AI Agent IDE (Antigravity)
-
+    Mod+Shift+A { spawn "antigravity" "--enable-features=UseOzonePlatform" "--ozone-platform=wayland"; }
+    Mod+Shift+P { spawn "bash" "/home/ducson/.config/noctalia/scripts/printer-manager.sh"; } // [P]rinter Manager
     // ==========================================
     // 2. WINDOW LIFECYCLE & STATE
     // ==========================================
@@ -24,7 +24,9 @@ binds {
     Mod+Shift+F { fullscreen-window; }      // Toggle Fullscreen Window
     Mod+C { center-column; }                // Center Focused Column
     Mod+Space { toggle-overview; }          // Toggle Overview Mode
-
+    Mod+Shift+R { 
+    spawn "bash" "-c" "pkill -9 quickshell noctalia-shell swaybg 2>/dev/null; swaybg -c '09090b' & noctalia-shell &"; 
+    }
     // ==========================================
     // 3. WINDOW & COLUMN SIZING
     // ==========================================
