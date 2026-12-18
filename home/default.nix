@@ -59,7 +59,6 @@
       [Icon Theme]
       Name=Hicolor
       Comment=Root Fallback Icon Theme
-      Inherits=Adwaita,Papirus-Dark,Papirus
       Directories=scalable/apps,symbolic/apps
 
       [scalable/apps]
@@ -112,6 +111,7 @@
     ./programs/zsh.nix
     ./programs/starship.nix
     ./programs/neovim.nix
+    ./programs/lab.nix
     inputs.fluent-flyout.homeManagerModules.default
   ];
 
